@@ -8,7 +8,7 @@ export default function MyPermit() {
     plateNumber: "ABC-1234",
     motorcycle: "Honda Click 125",
     status: "Active",
-    issuanceDate: "December 18, 2026",
+    issuanceDate: "March 18, 2026",
     expirationDate: "March 18, 2027",
   };
 

@@ -8,6 +8,7 @@ const menuItems = [
   { id: "students", icon: "♙", label: "Student Records" },
   { id: "reports", icon: "▥", label: "Reports" },
   { id: "settings", icon: "⚙", label: "Settings" },
+  
 ];
 
 interface SidebarProps {

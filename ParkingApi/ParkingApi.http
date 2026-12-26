@@ -1,0 +1,11 @@
+@ParkingApi_HostAddress = http://localhost:5089
+
+GET {{ParkingApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ParkingApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
