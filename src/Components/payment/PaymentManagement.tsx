@@ -22,6 +22,18 @@ export default function PaymentManagement() {
       amount: 200,
       status: "Paid",
     },
+    {
+      id: 4,
+      name: "Maria Santos",
+      amount: 200,
+      status: "Paid",
+    },
+    {
+      id: 5,
+      name: "Ana Reyes",
+      amount: 200,
+      status: "Paid",
+    },
   ]);
 
   function recordPayment(id: number) {

@@ -35,6 +35,26 @@ export default function PermitManagement() {
       expirationDate: "2027-12-01",
       status: "Expired",
     },
+    {
+      id: 3,
+      studentName: "Mark Reyes",
+      studentId: "2026-003",
+      plateNumber: "DEF-9012",
+      motorcycleModel: "Suzuki VZ80",
+      issueDate: "2026-01-15",
+      expirationDate: "2027-12-01",
+      status: "Expired",
+    },
+    {
+      id: 4,
+      studentName: "Ana Reyes",
+      studentId: "2026-004",
+      plateNumber: "GHI-3456",
+      motorcycleModel: "Honda Vario",
+      issueDate: "2026-02-01",
+      expirationDate: "2027-12-01",
+      status: "Expired",
+    },
   ]);
 
   const [search, setSearch] = useState("");

@@ -22,6 +22,18 @@ export default function RegistrationManagement() {
       plateNumber: "DEF-9012",
       status: "Pending",
     },
+    {
+      id: 4,
+      name: "Maria Lopez",
+      plateNumber: "DEF-9012",
+      status: "Pending",
+    },
+    {
+      id: 5,
+      name: "Anna Reyes",
+      plateNumber: "DEF-9012",
+      status: "Pending",
+    },
   ]);
 
   function updateStatus(id: number, status: string) {

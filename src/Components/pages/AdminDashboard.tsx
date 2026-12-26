@@ -9,8 +9,9 @@ import RegistrationManagement from "../registration/RegistrationManagement";
 import PaymentManagement from "../payment/PaymentManagement";
 import NotificationManagement from "../notification/NotificationManagement";
 import PermitManagement from "../permit/PermitManagement";
-import StudentRegistrationForm from "../permit/StudentRegistrationForm";
-
+import StudentRecords from "../student/StudentRecord";
+import Reports from "../student/Reports";
+import Settings from "../student/Settings";
 
 export default function AdminDashboard() {
   const [activePage, setActivePage] = useState("dashboard");
@@ -60,10 +61,12 @@ export default function AdminDashboard() {
           {activePage === "permit" && (
            <PermitManagement />
           )}
+        
+          {activePage === "students" && <StudentRecords />}
+        
+          {activePage === "reports" && <Reports />}
 
-          {activePage === "student-registration" && (
-           <StudentRegistrationForm />
-        )}
+          {activePage === "settings" && <Settings />}
 
           
 

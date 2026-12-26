@@ -3,13 +3,13 @@ import { useState } from "react";
 
 export default function CreateAccount() {
   const [form, setForm] = useState({
-    fullName: "",
+    Name: "",
+    MiddleName: "",
+    Surname: "",
     email: "",
     contactNumber: "",
     password: "",
     confirmPassword: "",
-    idImage: null as File | null,
-    licenseImage: null as File | null,
   });
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -19,27 +19,16 @@ export default function CreateAccount() {
     });
   }
 
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-
-    if (!file) return;
-
-    setForm((prev) => ({
-      ...prev,
-      [e.target.name]: file,
-    }));
-  }
+  // Check if passwords match
+  const passwordsMatch =
+    form.confirmPassword.length > 0 &&
+    form.password === form.confirmPassword;
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (form.password !== form.confirmPassword) {
       alert("Passwords do not match!");
-      return;
-    }
-
-    if (!form.idImage || !form.licenseImage) {
-      alert("Please upload your School ID and Driver's License.");
       return;
     }
 
@@ -82,24 +71,64 @@ export default function CreateAccount() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
 
-            {/* Full Name */}
-            <div>
-              <label className="mb-2 block text-sm font-semibold text-gray-700">
-                Full Name
-              </label>
+            {/* Name Fields */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
 
-              <input
-                name="fullName"
-                value={form.fullName}
-                onChange={handleChange}
-                placeholder="Enter your full name"
-                required
-                className={inputStyle}
-              />
+              {/* First Name */}
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  First Name
+                </label>
+
+                <input
+                  type="text"
+                  name="Name"
+                  value={form.Name}
+                  onChange={handleChange}
+                  placeholder="First name"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+
+              {/* Middle Name */}
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  Middle Name
+                </label>
+
+                <input
+                  type="text"
+                  name="MiddleName"
+                  value={form.MiddleName}
+                  onChange={handleChange}
+                  placeholder="Middle name"
+                  className={inputStyle}
+                />
+              </div>
+
+              {/* Surname */}
+              <div>
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                  Surname
+                </label>
+
+                <input
+                  type="text"
+                  name="Surname"
+                  value={form.Surname}
+                  onChange={handleChange}
+                  placeholder="Surname"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+
             </div>
 
             {/* Email and Contact */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
               <div>
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Email Address
@@ -131,63 +160,7 @@ export default function CreateAccount() {
                   className={inputStyle}
                 />
               </div>
-            </div>
 
-            {/* Required Documents */}
-            <div className="space-y-4 rounded-xl border border-gray-200 p-5">
-              <div>
-                <h3 className="font-bold text-blue-950">
-                  Required Documents
-                </h3>
-
-                <p className="mt-1 text-xs text-gray-500">
-                  Upload clear images of your documents (JPG or PNG).
-                </p>
-              </div>
-
-              {/* School ID */}
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
-                  School ID
-                </label>
-
-                <input
-                  type="file"
-                  name="idImage"
-                  accept="image/png, image/jpeg"
-                  onChange={handleFileChange}
-                  required
-                  className={inputStyle}
-                />
-
-                {form.idImage && (
-                  <p className="mt-2 text-xs text-green-700">
-                    ✓ School ID selected: {form.idImage.name}
-                  </p>
-                )}
-              </div>
-
-              {/* Driver's License */}
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
-                  Driver's License
-                </label>
-
-                <input
-                  type="file"
-                  name="licenseImage"
-                  accept="image/png, image/jpeg"
-                  onChange={handleFileChange}
-                  required
-                  className={inputStyle}
-                />
-
-                {form.licenseImage && (
-                  <p className="mt-2 text-xs text-green-700">
-                    ✓ Driver's License selected: {form.licenseImage.name}
-                  </p>
-                )}
-              </div>
             </div>
 
             {/* Password */}
@@ -206,6 +179,10 @@ export default function CreateAccount() {
                 required
                 className={inputStyle}
               />
+
+              <p className="mt-1 text-xs text-gray-400">
+                Password must be at least 8 characters.
+              </p>
             </div>
 
             {/* Confirm Password */}
@@ -222,8 +199,29 @@ export default function CreateAccount() {
                 placeholder="Confirm your password"
                 minLength={8}
                 required
-                className={inputStyle}
+                className={`${inputStyle} ${
+                  form.confirmPassword.length > 0
+                    ? passwordsMatch
+                      ? "border-green-500 focus:border-green-500 focus:ring-green-100"
+                      : "border-red-500 focus:border-red-500 focus:ring-red-100"
+                    : ""
+                }`}
               />
+
+              {/* Password Match Message */}
+              {form.confirmPassword.length > 0 && (
+                <p
+                  className={`mt-2 text-xs font-semibold ${
+                    passwordsMatch
+                      ? "text-green-600"
+                      : "text-red-600"
+                  }`}
+                >
+                  {passwordsMatch
+                    ? "✓ Passwords match"
+                    : "✕ Passwords do not match"}
+                </p>
+              )}
             </div>
 
             {/* Submit */}
@@ -233,6 +231,7 @@ export default function CreateAccount() {
             >
               Create Account
             </button>
+
           </form>
 
           {/* Footer */}
@@ -245,6 +244,7 @@ export default function CreateAccount() {
               Motorcycle Parking Management System
             </p>
           </div>
+
         </div>
       </div>
     </div>
