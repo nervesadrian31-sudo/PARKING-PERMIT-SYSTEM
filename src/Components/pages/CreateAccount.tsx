@@ -1,7 +1,10 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateAccount() {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     Name: "",
     MiddleName: "",
@@ -32,7 +35,10 @@ export default function CreateAccount() {
       return;
     }
 
-    alert("Account form completed! Connect your backend to create the account.");
+    alert("Account created successfully!");
+
+    // Redirect to Student Dashboard
+    navigate("/studentdashboard");
   }
 
   const inputStyle =

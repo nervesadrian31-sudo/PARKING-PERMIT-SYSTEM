@@ -6,14 +6,43 @@ import MyPermit from "../permit/MyPermit";
 
 export default function StudentDashboard() {
   const [activePage, setActivePage] = useState("registration");
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
   const navigate = useNavigate();
 
   function handleLogout() {
-    navigate("/");
+    setIsLoggingOut(true);
+
+    // Show loading before returning to Login
+    setTimeout(() => {
+      navigate("/");
+    }, 1500);
   }
 
   return (
     <div className="min-h-screen bg-gray-100">
+
+      {/* Loading Screen */}
+      {isLoggingOut && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blue-950/95 text-white">
+
+          {/* Spinner */}
+          <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+
+          <h2 className="text-xl font-bold">
+            Logging Out...
+          </h2>
+
+          <p className="mt-2 text-sm text-blue-200">
+            Thank you for using Valley High Academy.
+          </p>
+
+          <p className="mt-5 text-xs text-blue-300">
+            Please wait a moment.
+          </p>
+
+        </div>
+      )}
 
       {/* Navbar */}
       <nav className="bg-blue-950 text-white p-5 flex items-center justify-between shadow-md">
@@ -28,9 +57,10 @@ export default function StudentDashboard() {
 
         <button
           onClick={handleLogout}
-          className="rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
+          disabled={isLoggingOut}
+          className="rounded-lg bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Logout
+          {isLoggingOut ? "Logging Out..." : "Logout"}
         </button>
       </nav>
 

@@ -1,18 +1,54 @@
+
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Login() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    alert("Login interface is working! Connect your backend for authentication.");
+
+    if (!email || !password) {
+      alert("Please enter your email and password.");
+      return;
+    }
+
+    setIsLoading(true);
+
+    // Show loading before navigating
+    setTimeout(() => {
+      navigate("/studentdashboard");
+    }, 1500);
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-5">
+    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-5">
+
+      {/* Loading Screen */}
+      {isLoading && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blue-950/95 text-white">
+
+          <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+
+          <h2 className="text-xl font-bold">
+            Signing In...
+          </h2>
+
+          <p className="mt-2 text-sm text-blue-200">
+            Welcome to Valley High Academy.
+          </p>
+
+          <p className="mt-5 text-xs text-blue-300">
+            Please wait a moment.
+          </p>
+
+        </div>
+      )}
 
       <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-2">
 
@@ -76,6 +112,7 @@ export default function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
                   required
+                  disabled={isLoading}
                   className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
@@ -93,11 +130,13 @@ export default function Login() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
                     required
+                    disabled={isLoading}
                     className="w-full rounded-lg border border-gray-300 px-4 py-3 pr-20 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100"
                   />
 
                   <button
                     type="button"
+                    disabled={isLoading}
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-blue-800"
                   >
@@ -109,28 +148,30 @@ export default function Login() {
               {/* Login Button */}
               <button
                 type="submit"
-                className="w-full rounded-lg bg-blue-950 py-3 font-semibold text-white shadow-md transition hover:bg-blue-800"
+                disabled={isLoading}
+                className="w-full rounded-lg bg-blue-950 py-3 font-semibold text-white shadow-md transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Sign In
+                {isLoading ? "Signing In..." : "Sign In"}
               </button>
 
             </form>
 
             {/* Create Account Link */}
-                <p className="mt-7 text-center text-sm text-gray-500">
-                  Don't have an account?{" "}
-                 <Link
-                    to="/createacc"
-                     className="font-bold text-blue-800 hover:underline"
-                 >
-                 Create Account
-                </Link>
-                </p>
-                
+            <p className="mt-7 text-center text-sm text-gray-500">
+              Don't have an account?{" "}
+              <Link
+                to="/createacc"
+                className="font-bold text-blue-800 hover:underline"
+              >
+                Create Account
+              </Link>
+            </p>
+
             <div className="mt-10 border-t border-gray-100 pt-5 text-center">
               <p className="text-xs text-gray-400">
                 © 2026 Valley High Academy, Inc.
               </p>
+
               <p className="mt-1 text-xs text-gray-400">
                 Motorcycle Parking Management System
               </p>

@@ -9,9 +9,9 @@ import RegistrationManagement from "../registration/RegistrationManagement";
 import PaymentManagement from "../payment/PaymentManagement";
 import NotificationManagement from "../notification/NotificationManagement";
 import PermitManagement from "../permit/PermitManagement";
-import StudentRecords from "../student/StudentRecord";
-import Reports from "../student/Reports";
-import Settings from "../student/Settings";
+import StudentRecords from "../admincontents/StudentRecord";
+import Reports from "../admincontents/Reports";
+import Settings from "../admincontents/Settings";
 
 export default function AdminDashboard() {
   const [activePage, setActivePage] = useState("dashboard");
