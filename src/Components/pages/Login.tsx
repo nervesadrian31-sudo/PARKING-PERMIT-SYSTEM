@@ -9,6 +9,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [loginSuccess, setLoginSuccess] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -19,33 +20,68 @@ export default function Login() {
     }
 
     setIsLoading(true);
+    setLoginSuccess(false);
 
-    // Show loading before navigating
+    // Show loading first
     setTimeout(() => {
-      navigate("/studentdashboard");
-    }, 1500);
+      setLoginSuccess(true);
+
+      // Redirect after showing success message
+      setTimeout(() => {
+        navigate("/studentdashboard");
+      }, 1500);
+
+    }, 1000);
   }
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-5">
 
-      {/* Loading Screen */}
+      {/* Loading and Success Screen */}
       {isLoading && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blue-950/95 text-white">
 
-          <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+          {loginSuccess ? (
+            <>
+              {/* Success Icon */}
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-500 shadow-lg">
+                <span className="text-5xl font-bold text-white">
+                  ✓
+                </span>
+              </div>
 
-          <h2 className="text-xl font-bold">
-            Signing In...
-          </h2>
+              <h2 className="text-2xl font-bold">
+                Login Successful!
+              </h2>
 
-          <p className="mt-2 text-sm text-blue-200">
-            Welcome to Valley High Academy.
-          </p>
+              <p className="mt-2 text-sm text-blue-200">
+                Welcome to Valley High Academy.
+              </p>
 
-          <p className="mt-5 text-xs text-blue-300">
-            Please wait a moment.
-          </p>
+              <p className="mt-5 text-xs text-blue-300">
+                Redirecting to Student Dashboard...
+              </p>
+
+              <div className="mt-6 h-8 w-8 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+            </>
+          ) : (
+            <>
+              {/* Loading Spinner */}
+              <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+
+              <h2 className="text-xl font-bold">
+                Signing In...
+              </h2>
+
+              <p className="mt-2 text-sm text-blue-200">
+                Welcome to Valley High Academy.
+              </p>
+
+              <p className="mt-5 text-xs text-blue-300">
+                Please wait a moment.
+              </p>
+            </>
+          )}
 
         </div>
       )}

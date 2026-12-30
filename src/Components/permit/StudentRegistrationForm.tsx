@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import api from "../../Services/api";
+
 export default function StudentRegistrationForm() {
   const [form, setForm] = useState({
     fullName: "",
@@ -15,6 +16,7 @@ export default function StudentRegistrationForm() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
 
@@ -85,10 +87,7 @@ export default function StudentRegistrationForm() {
 
       await api.post("/registrations", formData);
 
-      setMessage(
-        "Registration submitted successfully! Your application is awaiting administrator verification."
-      );
-      setMessageType("success");
+      setSubmitted(true);
 
       setForm({
         fullName: "",
@@ -103,6 +102,7 @@ export default function StudentRegistrationForm() {
       });
 
       e.currentTarget.reset();
+
     } catch (error) {
       console.error("Registration error:", error);
 
@@ -110,6 +110,7 @@ export default function StudentRegistrationForm() {
         "Unable to submit registration. Please check your connection and try again."
       );
       setMessageType("error");
+
     } finally {
       setLoading(false);
     }
@@ -134,6 +135,68 @@ export default function StudentRegistrationForm() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-4 md:p-8">
+
+      {/* Loading Screen */}
+      {loading && (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blue-950/95 text-white">
+          <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-blue-300 border-t-white" />
+
+          <h2 className="text-xl font-bold">
+            Submitting Registration...
+          </h2>
+
+          <p className="mt-3 text-sm text-blue-200">
+            Please wait while we process your application.
+          </p>
+        </div>
+      )}
+
+      {/* Successful Submission Screen */}
+      {submitted && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-950/95 p-5">
+          <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl">
+
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+              <span className="text-5xl font-bold text-green-600">
+                ✓
+              </span>
+            </div>
+
+            <h2 className="text-2xl font-bold text-blue-950">
+              Registration Successfully Sent!
+            </h2>
+
+            <p className="mt-4 text-sm leading-relaxed text-gray-600">
+              Your motorcycle parking registration has been submitted successfully.
+            </p>
+
+            <div className="mt-6 rounded-lg border border-yellow-200 bg-yellow-50 p-4">
+              <p className="font-bold text-yellow-800">
+                <span className="mr-2">⏳</span>
+                Waiting for Approval
+              </p>
+
+              <p className="mt-2 text-sm text-yellow-700">
+                Please wait for the school administrator to review and verify your submitted information and documents.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSubmitted(false)}
+              className="mt-7 w-full rounded-lg bg-blue-950 py-3 font-semibold text-white transition hover:bg-blue-800"
+            >
+              Continue
+            </button>
+
+            <p className="mt-4 text-xs text-gray-400">
+              Valley High Academy, Inc.
+            </p>
+
+          </div>
+        </div>
+      )}
+
       <div className="mx-auto max-w-4xl">
 
         {/* Header */}
@@ -151,12 +214,13 @@ export default function StudentRegistrationForm() {
           </p>
         </div>
 
-        {/* Form Card */}
+        {/* Registration Form */}
         <form
           onSubmit={handleSubmit}
           encType="multipart/form-data"
           className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
         >
+
           {/* Card Header */}
           <div className="bg-blue-950 px-6 py-5 text-white">
             <h2 className="text-lg font-bold">
@@ -181,7 +245,6 @@ export default function StudentRegistrationForm() {
                   <h3 className="font-bold text-gray-900">
                     Student Information
                   </h3>
-
                   <p className="text-xs text-gray-500">
                     Personal and contact details
                   </p>
@@ -193,13 +256,13 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Full Name
                   </label>
-
                   <input
                     name="fullName"
                     value={form.fullName}
                     onChange={handleChange}
                     placeholder="Enter your full name"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -208,13 +271,13 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Student ID
                   </label>
-
                   <input
                     name="studentId"
                     value={form.studentId}
                     onChange={handleChange}
                     placeholder="Enter student ID"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -223,7 +286,6 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Email Address
                   </label>
-
                   <input
                     type="email"
                     name="email"
@@ -231,6 +293,7 @@ export default function StudentRegistrationForm() {
                     onChange={handleChange}
                     placeholder="example@email.com"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -239,7 +302,6 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Contact Number
                   </label>
-
                   <input
                     type="tel"
                     name="contactNumber"
@@ -247,6 +309,7 @@ export default function StudentRegistrationForm() {
                     onChange={handleChange}
                     placeholder="Enter contact number"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -266,7 +329,6 @@ export default function StudentRegistrationForm() {
                   <h3 className="font-bold text-gray-900">
                     Motorcycle Information
                   </h3>
-
                   <p className="text-xs text-gray-500">
                     Details of the motorcycle to be registered
                   </p>
@@ -278,13 +340,13 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Plate Number
                   </label>
-
                   <input
                     name="plateNumber"
                     value={form.plateNumber}
                     onChange={handleChange}
                     placeholder="Enter plate number"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -293,13 +355,13 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Motorcycle Model
                   </label>
-
                   <input
                     name="motorcycleModel"
                     value={form.motorcycleModel}
                     onChange={handleChange}
                     placeholder="e.g. Honda Click 125"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -308,13 +370,13 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Motorcycle Color
                   </label>
-
                   <input
                     name="color"
                     value={form.color}
                     onChange={handleChange}
                     placeholder="Enter motorcycle color"
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
                 </div>
@@ -334,7 +396,6 @@ export default function StudentRegistrationForm() {
                   <h3 className="font-bold text-gray-900">
                     Required Documents
                   </h3>
-
                   <p className="text-xs text-gray-500">
                     Upload clear JPG or PNG images, up to 5MB each.
                   </p>
@@ -346,13 +407,13 @@ export default function StudentRegistrationForm() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     School ID Image
                   </label>
-
                   <input
                     type="file"
                     name="idImage"
                     accept="image/png,image/jpeg"
                     onChange={handleFileChange}
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
 
@@ -365,15 +426,15 @@ export default function StudentRegistrationForm() {
 
                 <div>
                   <label className="mb-2 block text-sm font-medium text-gray-700">
-                    Driver's License Image
+                    Student Driver's License Image
                   </label>
-
                   <input
                     type="file"
                     name="licenseImage"
                     accept="image/png,image/jpeg"
                     onChange={handleFileChange}
                     required
+                    disabled={loading}
                     className={inputStyle}
                   />
 
@@ -399,7 +460,7 @@ export default function StudentRegistrationForm() {
               </p>
             </div>
 
-            {/* Message */}
+            {/* Error Message */}
             {message && (
               <div
                 className={`rounded-lg p-4 text-sm font-medium ${
