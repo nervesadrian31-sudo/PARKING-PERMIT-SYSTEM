@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ValleyHighParkingBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f160ff04cc5262bd06e5bfe941a16e1ef0e90b8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+36eaa4c05506c33db5498fc239efe3f57a800c2d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ValleyHighParkingBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ValleyHighParkingBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

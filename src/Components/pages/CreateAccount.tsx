@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+interface RegisterResponse {
+  message?: string;
+  userId?: number;
+}
+
 export default function CreateAccount() {
   const navigate = useNavigate();
 
@@ -15,6 +20,11 @@ export default function CreateAccount() {
     confirmPassword: "",
   });
 
+  const [isLoading, setIsLoading] = useState(false);
+  const [registerSuccess, setRegisterSuccess] = useState(false);
+  const [registerError, setRegisterError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setForm({
       ...form,
@@ -26,23 +36,165 @@ export default function CreateAccount() {
     form.confirmPassword.length > 0 &&
     form.password === form.confirmPassword;
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (form.password !== form.confirmPassword) {
-      alert("Passwords do not match!");
+      setRegisterError(true);
+      setErrorMessage("Passwords do not match.");
       return;
     }
 
-    alert("Account created successfully!");
-    navigate("/studentdashboard");
+    if (form.password.length < 8) {
+      setRegisterError(true);
+      setErrorMessage("Password must be at least 8 characters.");
+      return;
+    }
+
+    setIsLoading(true);
+    setRegisterSuccess(false);
+    setRegisterError(false);
+    setErrorMessage("");
+
+    try {
+      const API_URL = import.meta.env.VITE_API_BASE_URL;
+
+      if (!API_URL) {
+        throw new Error("API URL is not configured. Check your .env file.");
+      }
+
+      const fullName = [
+        form.Name.trim(),
+        form.MiddleName.trim(),
+        form.Surname.trim(),
+      ]
+        .filter(Boolean)
+        .join(" ");
+
+      const response = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName: fullName,
+          email: form.email.trim(),
+          password: form.password,
+          contactNumber: form.contactNumber.trim(),
+        }),
+      });
+
+      const data: RegisterResponse = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to create your account.");
+      }
+
+      setRegisterSuccess(true);
+
+      // Redirect to login after successful registration
+      setTimeout(() => {
+        navigate("/login");
+      }, 1800);
+
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      setRegisterSuccess(false);
+      setRegisterError(true);
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to connect to the server."
+      );
+      setIsLoading(false);
+    }
   }
 
   const inputStyle =
-    "block w-full min-w-0 rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 sm:px-4";
+    "block w-full min-w-0 rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 disabled:opacity-60 sm:px-4";
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
+
+      {/* Loading, Success and Error Screen */}
+      {(isLoading || registerError) && (
+        <div
+          className="fixed inset-0 z-50 flex min-h-screen flex-col items-center justify-center bg-blue-950/95 px-5 text-center text-white"
+          role="status"
+          aria-live="polite"
+        >
+          {registerError ? (
+            <>
+              {/* Red X */}
+              <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-red-500 shadow-lg">
+                <span className="text-5xl font-bold text-white">
+                  ✕
+                </span>
+              </div>
+
+              <h2 className="text-xl font-bold sm:text-2xl">
+                Registration Failed!
+              </h2>
+
+              <p className="mt-2 text-sm text-red-200">
+                {errorMessage}
+              </p>
+
+              <p className="mt-2 text-xs text-blue-200">
+                Please check your information and try again.
+              </p>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRegisterError(false);
+                  setErrorMessage("");
+                }}
+                className="mt-7 rounded-lg bg-white px-8 py-3 text-sm font-bold text-blue-950 transition hover:bg-blue-100"
+              >
+                Try Again
+              </button>
+            </>
+          ) : registerSuccess ? (
+            <>
+              {/* Green Check */}
+              <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-500 shadow-lg">
+                <span className="text-5xl font-bold text-white">
+                  ✓
+                </span>
+              </div>
+
+              <h2 className="text-xl font-bold sm:text-2xl">
+                Account Created Successfully!
+              </h2>
+
+              <p className="mt-2 text-sm text-blue-200">
+                Welcome to Valley High Academy.
+              </p>
+
+              <p className="mt-5 text-xs text-blue-300 sm:text-sm">
+                Redirecting to Login Page...
+              </p>
+
+              <div className="mt-6 h-8 w-8 animate-spin rounded-full border-4 border-blue-300 border-t-white" />
+            </>
+          ) : (
+            <>
+              {/* Loading Animation */}
+              <div className="mb-6 h-14 w-14 animate-spin rounded-full border-4 border-blue-300 border-t-white sm:h-16 sm:w-16" />
+
+              <h2 className="text-lg font-bold sm:text-xl">
+                Creating Account...
+              </h2>
+
+              <p className="mt-2 text-sm text-blue-200">
+                Please wait while we register your information.
+              </p>
+            </>
+          )}
+        </div>
+      )}
 
       {/* Main Card */}
       <div className="w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl sm:rounded-2xl">
@@ -93,6 +245,7 @@ export default function CreateAccount() {
                   onChange={handleChange}
                   placeholder="First name"
                   required
+                  disabled={isLoading}
                   className={inputStyle}
                 />
               </div>
@@ -109,6 +262,7 @@ export default function CreateAccount() {
                   value={form.MiddleName}
                   onChange={handleChange}
                   placeholder="Middle name"
+                  disabled={isLoading}
                   className={inputStyle}
                 />
               </div>
@@ -126,6 +280,7 @@ export default function CreateAccount() {
                   onChange={handleChange}
                   placeholder="Surname"
                   required
+                  disabled={isLoading}
                   className={inputStyle}
                 />
               </div>
@@ -147,6 +302,7 @@ export default function CreateAccount() {
                   onChange={handleChange}
                   placeholder="Enter email"
                   required
+                  disabled={isLoading}
                   className={inputStyle}
                 />
               </div>
@@ -163,6 +319,7 @@ export default function CreateAccount() {
                   onChange={handleChange}
                   placeholder="Enter contact number"
                   required
+                  disabled={isLoading}
                   className={inputStyle}
                 />
               </div>
@@ -183,6 +340,7 @@ export default function CreateAccount() {
                 placeholder="Create a password"
                 minLength={8}
                 required
+                disabled={isLoading}
                 className={inputStyle}
               />
 
@@ -205,6 +363,7 @@ export default function CreateAccount() {
                 placeholder="Confirm your password"
                 minLength={8}
                 required
+                disabled={isLoading}
                 className={`${inputStyle} ${
                   form.confirmPassword.length > 0
                     ? passwordsMatch
@@ -214,7 +373,6 @@ export default function CreateAccount() {
                 }`}
               />
 
-              {/* Password Match Message */}
               {form.confirmPassword.length > 0 && (
                 <p
                   className={`mt-2 text-xs font-semibold ${
@@ -233,16 +391,18 @@ export default function CreateAccount() {
             {/* Create Account Button */}
             <button
               type="submit"
-              className="w-full rounded-lg bg-blue-950 px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:text-base"
+              disabled={isLoading}
+              className="w-full rounded-lg bg-blue-950 px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
             >
-              Create Account
+              {isLoading ? "Creating Account..." : "Create Account"}
             </button>
 
             {/* Back to Login Button */}
             <button
               type="button"
-              onClick={() => navigate("/")}
-              className="w-full rounded-lg border border-blue-950 bg-white px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:text-base"
+              onClick={() => navigate("/login")}
+              disabled={isLoading}
+              className="w-full rounded-lg border border-blue-950 bg-white px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60 sm:text-base"
             >
               ← Back to Login
             </button>
