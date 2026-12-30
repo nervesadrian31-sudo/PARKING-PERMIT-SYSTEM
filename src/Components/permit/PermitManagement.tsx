@@ -73,126 +73,218 @@ export default function PermitManagement() {
     );
   }
 
+  const activePermits = permits.filter(
+    (permit) => permit.status === "Active"
+  ).length;
+
+  const expiredPermits = permits.filter(
+    (permit) => permit.status === "Expired"
+  ).length;
+
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 w-full space-y-5 overflow-x-hidden sm:space-y-6">
 
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-blue-950">
+        <h1 className="text-2xl font-bold text-blue-950 sm:text-3xl">
           Permit Management
         </h1>
-        <p className="text-gray-500 mt-1">
+
+        <p className="mt-2 text-sm leading-relaxed text-gray-500 sm:text-base">
           Manage student motorcycle parking permits and validity.
         </p>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
-        <div className="bg-white p-5 rounded-xl shadow">
-          <p className="text-gray-500 text-sm">Total Permits</p>
-          <h2 className="text-3xl font-bold text-blue-950 mt-2">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+          <p className="text-sm text-gray-500">Total Permits</p>
+
+          <h2 className="mt-2 text-3xl font-bold text-blue-950">
             {permits.length}
           </h2>
+
+          <p className="mt-1 text-xs text-gray-400">
+            All registered permits
+          </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl shadow">
-          <p className="text-gray-500 text-sm">Active Permits</p>
-          <h2 className="text-3xl font-bold text-green-600 mt-2">
-            {permits.filter((p) => p.status === "Active").length}
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+          <p className="text-sm text-gray-500">Active Permits</p>
+
+          <h2 className="mt-2 text-3xl font-bold text-green-600">
+            {activePermits}
           </h2>
+
+          <p className="mt-1 text-xs text-gray-400">
+            Currently active permits
+          </p>
         </div>
 
-        <div className="bg-white p-5 rounded-xl shadow">
-          <p className="text-gray-500 text-sm">Expired Permits</p>
-          <h2 className="text-3xl font-bold text-red-600 mt-2">
-            {permits.filter((p) => p.status === "Expired").length}
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:col-span-2 sm:p-5 xl:col-span-1">
+          <p className="text-sm text-gray-500">Expired Permits</p>
+
+          <h2 className="mt-2 text-3xl font-bold text-red-600">
+            {expiredPermits}
           </h2>
+
+          <p className="mt-1 text-xs text-gray-400">
+            Permits marked as expired
+          </p>
         </div>
 
       </div>
 
       {/* Search */}
-      <div className="bg-white p-5 rounded-xl shadow">
+      <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+        <label
+          htmlFor="permitSearch"
+          className="mb-2 block text-sm font-semibold text-gray-700"
+        >
+          Search Permits
+        </label>
+
         <input
+          id="permitSearch"
           type="text"
           placeholder="Search student name, student ID, or plate number..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full min-w-0 rounded-lg border border-gray-300 p-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         />
+
+        <p className="mt-2 text-xs text-gray-400">
+          Showing {filteredPermits.length} of {permits.length} permit records.
+        </p>
       </div>
 
       {/* Permit Table */}
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
+      <div className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-        <table className="w-full text-left">
-          <thead className="bg-blue-950 text-white">
-            <tr>
-              <th className="p-4">Student Name</th>
-              <th className="p-4">Student ID</th>
-              <th className="p-4">Plate Number</th>
-              <th className="p-4">Motorcycle</th>
-              <th className="p-4">Issue Date</th>
-              <th className="p-4">Expiration Date</th>
-              <th className="p-4">Status</th>
-              <th className="p-4">Action</th>
-            </tr>
-          </thead>
+        <div className="border-b border-gray-200 p-4 sm:p-5">
+          <h2 className="text-base font-bold text-blue-950 sm:text-lg">
+            Student Permit Records
+          </h2>
 
-          <tbody>
-            {filteredPermits.length > 0 ? (
-              filteredPermits.map((permit) => (
-                <tr key={permit.id} className="border-b hover:bg-gray-50">
+          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+            View and manage motorcycle parking permit statuses.
+          </p>
+        </div>
 
-                  <td className="p-4 font-medium">
-                    {permit.studentName}
-                  </td>
+        {/* Horizontal scrolling on smaller screens */}
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[950px] text-left text-sm">
 
-                  <td className="p-4">{permit.studentId}</td>
-
-                  <td className="p-4">{permit.plateNumber}</td>
-
-                  <td className="p-4">{permit.motorcycleModel}</td>
-
-                  <td className="p-4">{permit.issueDate}</td>
-
-                  <td className="p-4">{permit.expirationDate}</td>
-
-                  <td className="p-4">
-                    <StatusBadge status={permit.status} />
-                  </td>
-
-                  <td className="p-4">
-                    <button
-                      onClick={() =>
-                        updatePermitStatus(
-                          permit.id,
-                          permit.status === "Active"
-                            ? "Expired"
-                            : "Active"
-                        )
-                      }
-                      className="bg-blue-950 text-white px-3 py-2 rounded-lg text-sm hover:bg-blue-800"
-                    >
-                      Change Status
-                    </button>
-                  </td>
-
-                </tr>
-              ))
-            ) : (
+            <thead className="bg-blue-950 text-white">
               <tr>
-                <td
-                  colSpan={8}
-                  className="p-6 text-center text-gray-500"
-                >
-                  No permit records found.
-                </td>
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Student Name
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Student ID
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Plate Number
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Motorcycle
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Issue Date
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Expiration Date
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Status
+                </th>
+
+                <th className="whitespace-nowrap px-4 py-4 font-semibold">
+                  Action
+                </th>
               </tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+
+            <tbody>
+              {filteredPermits.length > 0 ? (
+                filteredPermits.map((permit) => (
+                  <tr
+                    key={permit.id}
+                    className="border-b border-gray-100 transition hover:bg-gray-50"
+                  >
+                    <td className="whitespace-nowrap px-4 py-4 font-medium text-gray-800">
+                      {permit.studentName}
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                      {permit.studentId}
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                      {permit.plateNumber}
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                      {permit.motorcycleModel}
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                      {permit.issueDate}
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                      {permit.expirationDate}
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4">
+                      <StatusBadge status={permit.status} />
+                    </td>
+
+                    <td className="whitespace-nowrap px-4 py-4">
+                      <button
+                        onClick={() =>
+                          updatePermitStatus(
+                            permit.id,
+                            permit.status === "Active"
+                              ? "Expired"
+                              : "Active"
+                          )
+                        }
+                        className="rounded-lg bg-blue-950 px-3 py-2 text-xs font-medium text-white transition hover:bg-blue-800 sm:text-sm"
+                      >
+                        Change Status
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td
+                    colSpan={8}
+                    className="px-4 py-10 text-center text-sm text-gray-500"
+                  >
+                    No permit records found.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+
+          </table>
+        </div>
+
+        {/* Mobile scroll hint */}
+        <div className="border-t border-gray-100 bg-gray-50 px-4 py-3 sm:hidden">
+          <p className="text-center text-xs text-gray-500">
+            Swipe left or right to view all table columns.
+          </p>
+        </div>
 
       </div>
     </div>

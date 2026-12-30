@@ -62,10 +62,12 @@ export default function PaymentHistory() {
 
   // Search and filter
   const filteredPayments = payments.filter((payment) => {
+    const searchTerm = search.toLowerCase();
+
     const matchesSearch =
-      payment.studentName.toLowerCase().includes(search.toLowerCase()) ||
-      payment.studentId.toLowerCase().includes(search.toLowerCase()) ||
-      payment.referenceNumber.toLowerCase().includes(search.toLowerCase());
+      payment.studentName.toLowerCase().includes(searchTerm) ||
+      payment.studentId.toLowerCase().includes(searchTerm) ||
+      payment.referenceNumber.toLowerCase().includes(searchTerm);
 
     const matchesStatus =
       filterStatus === "All" || payment.status === filterStatus;
@@ -97,24 +99,21 @@ export default function PaymentHistory() {
     switch (status) {
       case "Paid":
         return "bg-green-100 text-green-700";
-
       case "Pending":
         return "bg-yellow-100 text-yellow-700";
-
       case "Rejected":
         return "bg-red-100 text-red-700";
-
       default:
         return "bg-gray-100 text-gray-700";
     }
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-100 p-3 sm:p-5 md:p-6 lg:p-8">
 
       {/* Page Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-blue-950">
+        <h1 className="text-xl font-bold text-blue-950 sm:text-2xl">
           Payment History
         </h1>
 
@@ -126,28 +125,28 @@ export default function PaymentHistory() {
       {/* Summary Cards */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
-        <div className="rounded-xl bg-white p-5 shadow-sm">
+        <div className="min-w-0 rounded-xl bg-white p-4 shadow-sm sm:p-5">
           <p className="text-sm text-gray-500">Total Payments</p>
           <h2 className="mt-2 text-2xl font-bold text-blue-950">
             {totalPayments}
           </h2>
         </div>
 
-        <div className="rounded-xl bg-white p-5 shadow-sm">
+        <div className="min-w-0 rounded-xl bg-white p-4 shadow-sm sm:p-5">
           <p className="text-sm text-gray-500">Total Collected</p>
-          <h2 className="mt-2 text-2xl font-bold text-green-600">
+          <h2 className="mt-2 break-words text-2xl font-bold text-green-600">
             ₱{totalCollected.toLocaleString("en-PH")}
           </h2>
         </div>
 
-        <div className="rounded-xl bg-white p-5 shadow-sm">
+        <div className="min-w-0 rounded-xl bg-white p-4 shadow-sm sm:p-5">
           <p className="text-sm text-gray-500">Pending Payments</p>
           <h2 className="mt-2 text-2xl font-bold text-yellow-600">
             {pendingPayments.length}
           </h2>
         </div>
 
-        <div className="rounded-xl bg-white p-5 shadow-sm">
+        <div className="min-w-0 rounded-xl bg-white p-4 shadow-sm sm:p-5">
           <p className="text-sm text-gray-500">Rejected Payments</p>
           <h2 className="mt-2 text-2xl font-bold text-red-600">
             {rejectedPayments.length}
@@ -157,12 +156,12 @@ export default function PaymentHistory() {
       </div>
 
       {/* Payment History Table */}
-      <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+      <div className="w-full min-w-0 overflow-hidden rounded-xl bg-white shadow-sm">
 
         {/* Search and Filter */}
-        <div className="flex flex-col gap-4 border-b border-gray-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-gray-200 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-bold text-blue-950">
               Student Transactions
             </h2>
@@ -172,20 +171,20 @@ export default function PaymentHistory() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row lg:w-auto">
 
             <input
               type="text"
               placeholder="Search student or reference..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-blue-800 sm:w-64"
+              className="w-full min-w-0 rounded-lg border border-gray-300 px-4 py-2.5 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 sm:flex-1 lg:w-64"
             />
 
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm outline-none focus:border-blue-800"
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 sm:w-40"
             >
               <option value="All">All Status</option>
               <option value="Paid">Paid</option>
@@ -197,22 +196,21 @@ export default function PaymentHistory() {
         </div>
 
         {/* Responsive Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[900px] text-left text-sm">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[850px] text-left text-sm">
 
             <thead className="bg-gray-50 text-xs uppercase text-gray-500">
               <tr>
-                <th className="px-5 py-4">Student</th>
-                <th className="px-5 py-4">Reference No.</th>
-                <th className="px-5 py-4">Payment Date</th>
-                <th className="px-5 py-4">Amount</th>
-                <th className="px-5 py-4">Method</th>
-                <th className="px-5 py-4">Status</th>
+                <th className="whitespace-nowrap px-5 py-4">Student</th>
+                <th className="whitespace-nowrap px-5 py-4">Reference No.</th>
+                <th className="whitespace-nowrap px-5 py-4">Payment Date</th>
+                <th className="whitespace-nowrap px-5 py-4">Amount</th>
+                <th className="whitespace-nowrap px-5 py-4">Method</th>
+                <th className="whitespace-nowrap px-5 py-4">Status</th>
               </tr>
             </thead>
 
             <tbody className="divide-y divide-gray-100">
-
               {filteredPayments.length > 0 ? (
                 filteredPayments.map((payment) => (
                   <tr
@@ -220,20 +218,19 @@ export default function PaymentHistory() {
                     className="transition hover:bg-gray-50"
                   >
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-gray-800">
+                      <p className="whitespace-nowrap font-semibold text-gray-800">
                         {payment.studentName}
                       </p>
-
                       <p className="mt-1 text-xs text-gray-500">
                         {payment.studentId}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 font-medium text-gray-600">
+                    <td className="whitespace-nowrap px-5 py-4 font-medium text-gray-600">
                       {payment.referenceNumber}
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="whitespace-nowrap px-5 py-4 text-gray-600">
                       {new Date(payment.paymentDate).toLocaleDateString(
                         "en-PH",
                         {
@@ -245,17 +242,17 @@ export default function PaymentHistory() {
                       )}
                     </td>
 
-                    <td className="px-5 py-4 font-semibold text-gray-800">
+                    <td className="whitespace-nowrap px-5 py-4 font-semibold text-gray-800">
                       ₱{payment.amount.toLocaleString("en-PH")}
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="whitespace-nowrap px-5 py-4 text-gray-600">
                       {payment.paymentMethod}
                     </td>
 
-                    <td className="px-5 py-4">
+                    <td className="whitespace-nowrap px-5 py-4">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
+                        className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
                           payment.status
                         )}`}
                       >
@@ -274,13 +271,19 @@ export default function PaymentHistory() {
                   </td>
                 </tr>
               )}
-
             </tbody>
           </table>
         </div>
 
+        {/* Mobile Scroll Hint */}
+        <div className="border-t border-gray-100 px-4 py-2 sm:hidden">
+          <p className="text-center text-xs text-gray-400">
+            Swipe left or right to view all columns.
+          </p>
+        </div>
+
         {/* Table Footer */}
-        <div className="border-t border-gray-200 px-5 py-4">
+        <div className="border-t border-gray-200 px-4 py-4 sm:px-5">
           <p className="text-xs text-gray-500">
             Showing {filteredPayments.length} of {totalPayments} payment records
           </p>

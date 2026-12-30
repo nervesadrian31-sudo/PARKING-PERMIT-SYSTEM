@@ -8,124 +8,146 @@ export default function Navbar() {
     {
       id: 1,
       title: "New Registration",
-      message: "A student has submitted a motorcycle parking registration.",
+      message:
+        "A student has submitted a motorcycle parking registration.",
       time: "5 minutes ago",
     },
     {
       id: 2,
       title: "Payment Recorded",
-      message: "A student's parking payment has been recorded.",
+      message:
+        "A student's parking payment has been recorded.",
       time: "30 minutes ago",
     },
     {
       id: 3,
       title: "Document Submitted",
-      message: "A student has uploaded their required documents.",
+      message:
+        "A student has uploaded their required documents.",
       time: "1 hour ago",
     },
   ];
 
   return (
-    <nav className="h-20 bg-white border-b border-gray-200 px-6 flex items-center justify-between shadow-sm">
+    <nav className="relative z-40 flex min-h-20 w-full min-w-0 items-center justify-between gap-3 border-b border-gray-200 bg-white px-3 py-3 shadow-sm sm:px-5 md:px-6 lg:px-8">
 
       {/* Left Section */}
-      <div>
-        <h1 className="text-lg md:text-xl font-bold text-blue-950">
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-sm font-bold text-blue-950 sm:text-lg md:text-xl">
           Valley High Academy, Inc.
         </h1>
 
-        <p className="text-xs text-gray-500">
+        <p className="mt-1 hidden text-xs text-gray-500 sm:block">
           Motorcycle Parking Permit Management System
+        </p>
+
+        <p className="mt-1 text-[10px] text-gray-500 sm:hidden">
+          Motorcycle Parking System
         </p>
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-5">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-4 md:gap-5">
 
         {/* Notification Container */}
         <div className="relative">
 
           {/* Notification Button */}
           <button
-            onClick={() => setShowNotifications(!showNotifications)}
-            className="relative text-gray-600 hover:text-blue-700 text-2xl p-2 rounded-lg hover:bg-gray-100 transition"
+            type="button"
+            onClick={() =>
+              setShowNotifications(!showNotifications)
+            }
+            className="relative rounded-lg p-2 text-xl text-gray-600 transition hover:bg-gray-100 hover:text-blue-700 sm:p-2.5 sm:text-2xl"
             aria-label="Toggle notifications"
             aria-expanded={showNotifications}
           >
             ♧
 
-            <span className="absolute top-0 right-0 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">
-              3
+            <span className="absolute right-0 top-0 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+              {notifications.length}
             </span>
           </button>
 
           {/* Notification Popup */}
           {showNotifications && (
-            <div className="absolute right-0 top-14 w-80 bg-white rounded-xl shadow-xl border border-gray-200 z-50 overflow-hidden">
+            <>
+              {/* Mobile Outside Click Overlay */}
+              <button
+                type="button"
+                aria-label="Close notifications"
+                onClick={() => setShowNotifications(false)}
+                className="fixed inset-0 z-40 cursor-default bg-black/20 sm:bg-transparent"
+              />
 
-              {/* Popup Header */}
-              <div className="px-4 py-4 border-b flex items-center justify-between">
-                <h2 className="font-bold text-blue-950">
-                  Notifications
-                </h2>
+              <div className="absolute right-0 top-12 z-50 w-[min(20rem,calc(100vw-1.5rem))] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl sm:top-14">
 
-                <span className="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded-full">
-                  3 New
-                </span>
-              </div>
+                {/* Popup Header */}
+                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-4">
+                  <h2 className="font-bold text-blue-950">
+                    Notifications
+                  </h2>
 
-              {/* Notification List */}
-              <div className="max-h-80 overflow-y-auto">
+                  <span className="rounded-full bg-blue-100 px-2 py-1 text-xs font-semibold text-blue-700">
+                    {notifications.length} New
+                  </span>
+                </div>
 
-                {notifications.map((notification) => (
-                  <div
-                    key={notification.id}
-                    className="px-4 py-4 border-b hover:bg-gray-50 transition cursor-pointer"
-                  >
-                    <div className="flex gap-3">
+                {/* Notification List */}
+                <div className="max-h-[60vh] overflow-y-auto">
 
-                      <div className="w-9 h-9 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center">
-                        🔔
+                  {notifications.map((notification) => (
+                    <div
+                      key={notification.id}
+                      className="border-b border-gray-100 px-4 py-4 transition hover:bg-gray-50"
+                    >
+                      <div className="flex gap-3">
+
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                          🔔
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <h3 className="break-words text-sm font-semibold text-gray-800">
+                            {notification.title}
+                          </h3>
+
+                          <p className="mt-1 break-words text-xs leading-relaxed text-gray-500">
+                            {notification.message}
+                          </p>
+
+                          <p className="mt-2 text-[11px] text-blue-600">
+                            {notification.time}
+                          </p>
+                        </div>
+
                       </div>
-
-                      <div className="flex-1">
-                        <h3 className="text-sm font-semibold text-gray-800">
-                          {notification.title}
-                        </h3>
-
-                        <p className="text-xs text-gray-500 mt-1">
-                          {notification.message}
-                        </p>
-
-                        <p className="text-[11px] text-blue-600 mt-2">
-                          {notification.time}
-                        </p>
-                      </div>
-
                     </div>
-                  </div>
-                ))}
+                  ))}
+
+                </div>
+
+                {/* Popup Footer */}
+                <div className="p-3 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowNotifications(false)}
+                    className="text-sm font-semibold text-blue-700 transition hover:text-blue-900 hover:underline"
+                  >
+                    Close Notifications
+                  </button>
+                </div>
 
               </div>
-
-              {/* Popup Footer */}
-              <div className="p-3 text-center">
-                <button
-                  onClick={() => setShowNotifications(false)}
-                  className="text-sm text-blue-700 font-semibold hover:underline"
-                >
-                  Close Notifications
-                </button>
-              </div>
-
-            </div>
+            </>
           )}
 
         </div>
 
         {/* Admin Profile */}
-        <div className="flex items-center gap-3 border-l pl-5">
-          <div className="w-10 h-10 rounded-full bg-blue-950 text-white flex items-center justify-center font-bold">
+        <div className="flex shrink-0 items-center gap-2 border-l border-gray-200 pl-3 sm:gap-3 sm:pl-5">
+
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-950 text-sm font-bold text-white sm:h-10 sm:w-10">
             A
           </div>
 
@@ -138,6 +160,7 @@ export default function Navbar() {
               System Admin
             </p>
           </div>
+
         </div>
 
       </div>

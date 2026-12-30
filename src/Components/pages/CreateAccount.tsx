@@ -22,7 +22,6 @@ export default function CreateAccount() {
     });
   }
 
-  // Check if passwords match
   const passwordsMatch =
     form.confirmPassword.length > 0 &&
     form.password === form.confirmPassword;
@@ -36,41 +35,42 @@ export default function CreateAccount() {
     }
 
     alert("Account created successfully!");
-
-    // Redirect to Student Dashboard
     navigate("/studentdashboard");
   }
 
   const inputStyle =
-    "w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100";
+    "block w-full min-w-0 rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 sm:px-4";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-5">
-      <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
+
+      {/* Main Card */}
+      <div className="w-full max-w-2xl overflow-hidden rounded-xl bg-white shadow-2xl sm:rounded-2xl">
 
         {/* Header */}
-        <div className="bg-blue-950 px-6 py-8 text-center text-white">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-white text-2xl font-bold text-blue-950">
+        <div className="bg-blue-950 px-4 py-7 text-center text-white sm:px-6 sm:py-8">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-white text-xl font-bold text-blue-950 sm:h-16 sm:w-16 sm:text-2xl">
             VHA
           </div>
 
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-xl font-bold sm:text-2xl">
             Create Your Account
           </h1>
 
-          <p className="mt-2 text-sm text-blue-200">
+          <p className="mt-2 text-xs text-blue-200 sm:text-sm">
             Valley High Academy, Inc.
           </p>
         </div>
 
-        {/* Form */}
-        <div className="p-6 sm:p-10">
-          <div className="mb-7">
-            <h2 className="text-xl font-bold text-blue-950">
+        {/* Form Content */}
+        <div className="p-4 sm:p-7 md:p-10">
+
+          <div className="mb-6 sm:mb-7">
+            <h2 className="text-lg font-bold text-blue-950 sm:text-xl">
               Student Account Registration
             </h2>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-xs leading-relaxed text-gray-500 sm:text-sm">
               Fill in your information to create your parking account.
             </p>
           </div>
@@ -78,10 +78,10 @@ export default function CreateAccount() {
           <form onSubmit={handleSubmit} className="space-y-5">
 
             {/* Name Fields */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
 
               {/* First Name */}
-              <div>
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   First Name
                 </label>
@@ -98,7 +98,7 @@ export default function CreateAccount() {
               </div>
 
               {/* Middle Name */}
-              <div>
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Middle Name
                 </label>
@@ -114,7 +114,7 @@ export default function CreateAccount() {
               </div>
 
               {/* Surname */}
-              <div>
+              <div className="min-w-0 sm:col-span-2 lg:col-span-1">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Surname
                 </label>
@@ -133,9 +133,9 @@ export default function CreateAccount() {
             </div>
 
             {/* Email and Contact */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
 
-              <div>
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Email Address
                 </label>
@@ -151,7 +151,7 @@ export default function CreateAccount() {
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Contact Number
                 </label>
@@ -230,12 +230,21 @@ export default function CreateAccount() {
               )}
             </div>
 
-            {/* Submit */}
+            {/* Create Account Button */}
             <button
               type="submit"
-              className="w-full rounded-lg bg-blue-950 py-3 font-semibold text-white shadow-md transition hover:bg-blue-800"
+              className="w-full rounded-lg bg-blue-950 px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:text-base"
             >
               Create Account
+            </button>
+
+            {/* Back to Login Button */}
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="w-full rounded-lg border border-blue-950 bg-white px-4 py-3 text-sm font-semibold text-blue-950 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:text-base"
+            >
+              ← Back to Login
             </button>
 
           </form>

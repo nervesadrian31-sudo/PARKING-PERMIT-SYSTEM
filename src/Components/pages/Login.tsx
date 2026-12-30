@@ -14,7 +14,7 @@ export default function Login() {
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (!email || !password) {
+    if (!email.trim() || !password.trim()) {
       alert("Please enter your email and password.");
       return;
     }
@@ -22,35 +22,36 @@ export default function Login() {
     setIsLoading(true);
     setLoginSuccess(false);
 
-    // Show loading first
+    // Demo login animation only.
+    // Replace this with your actual backend authentication.
     setTimeout(() => {
       setLoginSuccess(true);
 
-      // Redirect after showing success message
       setTimeout(() => {
         navigate("/studentdashboard");
       }, 1500);
-
     }, 1000);
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-5">
+    <div className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 px-3 py-5 sm:px-6 sm:py-8 lg:px-8">
 
       {/* Loading and Success Screen */}
       {isLoading && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-blue-950/95 text-white">
-
+        <div
+          className="fixed inset-0 z-50 flex min-h-screen flex-col items-center justify-center bg-blue-950/95 px-5 text-center text-white"
+          role="status"
+          aria-live="polite"
+        >
           {loginSuccess ? (
             <>
-              {/* Success Icon */}
-              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-500 shadow-lg">
-                <span className="text-5xl font-bold text-white">
+              <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-green-500 shadow-lg sm:h-20 sm:w-20">
+                <span className="text-4xl font-bold text-white sm:text-5xl">
                   ✓
                 </span>
               </div>
 
-              <h2 className="text-2xl font-bold">
+              <h2 className="text-xl font-bold sm:text-2xl">
                 Login Successful!
               </h2>
 
@@ -58,18 +59,17 @@ export default function Login() {
                 Welcome to Valley High Academy.
               </p>
 
-              <p className="mt-5 text-xs text-blue-300">
+              <p className="mt-5 text-xs text-blue-300 sm:text-sm">
                 Redirecting to Student Dashboard...
               </p>
 
-              <div className="mt-6 h-8 w-8 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+              <div className="mt-6 h-8 w-8 animate-spin rounded-full border-4 border-blue-300 border-t-white" />
             </>
           ) : (
             <>
-              {/* Loading Spinner */}
-              <div className="mb-6 h-16 w-16 animate-spin rounded-full border-4 border-blue-300 border-t-white"></div>
+              <div className="mb-6 h-14 w-14 animate-spin rounded-full border-4 border-blue-300 border-t-white sm:h-16 sm:w-16" />
 
-              <h2 className="text-xl font-bold">
+              <h2 className="text-lg font-bold sm:text-xl">
                 Signing In...
               </h2>
 
@@ -77,104 +77,123 @@ export default function Login() {
                 Welcome to Valley High Academy.
               </p>
 
-              <p className="mt-5 text-xs text-blue-300">
+              <p className="mt-5 text-xs text-blue-300 sm:text-sm">
                 Please wait a moment.
               </p>
             </>
           )}
-
         </div>
       )}
 
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-2">
+      {/* Main Login Card */}
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-xl bg-white shadow-2xl sm:rounded-2xl md:grid-cols-2">
 
-        {/* Left Section */}
-        <div className="hidden flex-col justify-center bg-blue-950 p-12 text-white md:flex">
+        {/* Left Section - Desktop and Tablet */}
+        <div className="hidden flex-col justify-center bg-blue-950 p-8 text-white md:flex lg:p-10 xl:p-12">
+
           <div className="mb-8">
-            <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-white text-2xl font-bold text-blue-950">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white text-xl font-bold text-blue-950 lg:h-16 lg:w-16 lg:text-2xl">
               VHA
             </div>
           </div>
 
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-300">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-blue-300 lg:text-sm">
             Valley High Academy, Inc.
           </p>
 
-          <h1 className="text-4xl font-bold leading-tight">
+          <h1 className="text-2xl font-bold leading-tight lg:text-3xl xl:text-4xl">
             Motorcycle Parking Registration System
           </h1>
 
-          <p className="mt-5 leading-relaxed text-blue-200">
+          <p className="mt-5 text-sm leading-relaxed text-blue-200 lg:text-base">
             Register your motorcycle, manage your parking permit, and receive
             important updates through SMS notifications.
           </p>
 
-          <div className="mt-10 border-t border-blue-800 pt-6">
-            <p className="text-sm text-blue-300">
+          <div className="mt-8 border-t border-blue-800 pt-6 lg:mt-10">
+            <p className="text-xs text-blue-300 lg:text-sm">
               Discipline • Excellence • Service
             </p>
           </div>
         </div>
 
         {/* Right Section */}
-        <div className="flex items-center justify-center p-7 sm:p-12">
+        <div className="flex min-w-0 items-center justify-center px-5 py-8 sm:px-8 sm:py-10 md:px-7 lg:px-10 xl:px-12">
           <div className="w-full max-w-md">
 
-            <div className="mb-8">
-              <p className="text-sm font-semibold text-blue-700 md:hidden">
-                VALLEY HIGH ACADEMY, INC.
+            {/* Login Heading */}
+            <div className="mb-7 sm:mb-8">
+
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-950 text-sm font-bold text-white md:hidden">
+                VHA
+              </div>
+
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-700 md:hidden sm:text-sm">
+                Valley High Academy, Inc.
               </p>
 
-              <h2 className="mt-2 text-3xl font-bold text-blue-950">
+              <h2 className="mt-2 text-2xl font-bold text-blue-950 sm:text-3xl">
                 Welcome Back!
               </h2>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm leading-relaxed text-gray-500">
                 Sign in to access your parking account.
               </p>
             </div>
 
+            {/* Login Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
 
               {/* Email */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                <label
+                  htmlFor="email"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
                   Email Address
                 </label>
 
                 <input
+                  id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
+                  autoComplete="email"
                   required
                   disabled={isLoading}
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100"
+                  className="block w-full min-w-0 rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 disabled:opacity-60 sm:px-4"
                 />
               </div>
 
               {/* Password */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-700">
+                <label
+                  htmlFor="password"
+                  className="mb-2 block text-sm font-semibold text-gray-700"
+                >
                   Password
                 </label>
 
                 <div className="relative">
                   <input
+                    id="password"
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
+                    autoComplete="current-password"
                     required
                     disabled={isLoading}
-                    className="w-full rounded-lg border border-gray-300 px-4 py-3 pr-20 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100"
+                    className="block w-full min-w-0 rounded-lg border border-gray-300 px-3 py-3 pr-16 text-sm outline-none transition focus:border-blue-800 focus:ring-2 focus:ring-blue-100 disabled:opacity-60 sm:px-4 sm:pr-20"
                   />
 
                   <button
                     type="button"
                     disabled={isLoading}
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-blue-800"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-blue-800 hover:text-blue-600 disabled:opacity-50 sm:right-4"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
@@ -185,7 +204,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full rounded-lg bg-blue-950 py-3 font-semibold text-white shadow-md transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-lg bg-blue-950 px-4 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
               >
                 {isLoading ? "Signing In..." : "Sign In"}
               </button>
@@ -193,7 +212,7 @@ export default function Login() {
             </form>
 
             {/* Create Account Link */}
-            <p className="mt-7 text-center text-sm text-gray-500">
+            <p className="mt-7 text-center text-xs leading-relaxed text-gray-500 sm:text-sm">
               Don't have an account?{" "}
               <Link
                 to="/createacc"
@@ -203,7 +222,8 @@ export default function Login() {
               </Link>
             </p>
 
-            <div className="mt-10 border-t border-gray-100 pt-5 text-center">
+            {/* Footer */}
+            <div className="mt-8 border-t border-gray-100 pt-5 text-center sm:mt-10">
               <p className="text-xs text-gray-400">
                 © 2026 Valley High Academy, Inc.
               </p>

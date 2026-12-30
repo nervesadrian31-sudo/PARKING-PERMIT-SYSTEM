@@ -69,60 +69,66 @@ export default function Settings() {
   ];
 
   const inputStyle =
-    "w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500";
+    "block w-full min-w-0 rounded-lg border border-gray-300 px-3 py-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 sm:px-4";
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 md:p-8">
+    <div className="min-h-screen w-full overflow-x-hidden bg-gray-100 px-3 py-5 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
 
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-blue-950">
+      <div className="mb-5 sm:mb-8">
+        <h1 className="text-2xl font-bold text-blue-950 sm:text-3xl">
           Settings
         </h1>
-        <p className="text-gray-500 mt-2">
+
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-500 sm:text-base">
           Manage your school information, administrator account,
           security, and system notifications.
         </p>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+      {/* Settings Container */}
+      <div className="w-full min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-        {/* Tabs */}
-        <div className="flex flex-wrap border-b border-gray-200 px-4 md:px-6">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => {
-                setActiveTab(tab.id);
-                setSaved(false);
-              }}
-              className={`px-4 py-4 text-sm font-medium border-b-2 transition ${
-                activeTab === tab.id
-                  ? "border-blue-700 text-blue-700"
-                  : "border-transparent text-gray-500 hover:text-blue-700"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        {/* Responsive Tabs */}
+        <div className="w-full overflow-x-auto border-b border-gray-200">
+          <div className="flex min-w-max px-2 sm:px-4 lg:px-6">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setSaved(false);
+                }}
+                className={`shrink-0 border-b-2 px-3 py-4 text-xs font-medium transition sm:px-4 sm:text-sm ${
+                  activeTab === tab.id
+                    ? "border-blue-700 text-blue-700"
+                    : "border-transparent text-gray-500 hover:text-blue-700"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="p-5 md:p-8">
+        {/* Content */}
+        <div className="p-4 sm:p-6 md:p-8">
 
           {/* GENERAL SETTINGS */}
           {activeTab === "general" && (
             <div>
-              <h2 className="text-xl font-bold text-gray-800 mb-2">
+              <h2 className="mb-2 text-lg font-bold text-gray-800 sm:text-xl">
                 School Information
               </h2>
-              <p className="text-sm text-gray-500 mb-6">
+
+              <p className="mb-5 text-sm text-gray-500 sm:mb-6">
                 Update the basic information of your school.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
 
-                <div>
-                  <label className="block text-sm font-medium mb-2">
+                <div className="min-w-0">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     School Name
                   </label>
                   <input
@@ -133,8 +139,8 @@ export default function Settings() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2">
+                <div className="min-w-0">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     School Email
                   </label>
                   <input
@@ -146,12 +152,13 @@ export default function Settings() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2">
+                <div className="min-w-0">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     Contact Number
                   </label>
                   <input
                     name="schoolContact"
+                    type="tel"
                     value={settings.schoolContact}
                     onChange={handleChange}
                     placeholder="Enter contact number"
@@ -159,8 +166,8 @@ export default function Settings() {
                   />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2">
+                <div className="min-w-0">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     School Address
                   </label>
                   <input
@@ -179,17 +186,18 @@ export default function Settings() {
           {/* ADMIN PROFILE */}
           {activeTab === "profile" && (
             <div>
-              <h2 className="text-xl font-bold text-gray-800 mb-2">
+              <h2 className="mb-2 text-lg font-bold text-gray-800 sm:text-xl">
                 Administrator Profile
               </h2>
-              <p className="text-sm text-gray-500 mb-6">
+
+              <p className="mb-5 text-sm text-gray-500 sm:mb-6">
                 Manage your administrator account information.
               </p>
 
-              <div className="space-y-5 max-w-2xl">
+              <div className="max-w-2xl space-y-5">
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     Admin Name
                   </label>
                   <input
@@ -201,7 +209,7 @@ export default function Settings() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     Admin Email
                   </label>
                   <input
@@ -220,17 +228,18 @@ export default function Settings() {
           {/* SECURITY */}
           {activeTab === "security" && (
             <div>
-              <h2 className="text-xl font-bold text-gray-800 mb-2">
+              <h2 className="mb-2 text-lg font-bold text-gray-800 sm:text-xl">
                 Security Settings
               </h2>
-              <p className="text-sm text-gray-500 mb-6">
+
+              <p className="mb-5 text-sm text-gray-500 sm:mb-6">
                 Update your administrator password.
               </p>
 
-              <div className="space-y-5 max-w-2xl">
+              <div className="max-w-2xl space-y-5">
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     Current Password
                   </label>
                   <input
@@ -244,7 +253,7 @@ export default function Settings() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     New Password
                   </label>
                   <input
@@ -258,7 +267,7 @@ export default function Settings() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
                     Confirm New Password
                   </label>
                   <input
@@ -278,46 +287,52 @@ export default function Settings() {
           {/* NOTIFICATIONS */}
           {activeTab === "notifications" && (
             <div>
-              <h2 className="text-xl font-bold text-gray-800 mb-2">
+              <h2 className="mb-2 text-lg font-bold text-gray-800 sm:text-xl">
                 Notification Preferences
               </h2>
-              <p className="text-sm text-gray-500 mb-6">
+
+              <p className="mb-5 text-sm text-gray-500 sm:mb-6">
                 Manage which system notifications are enabled.
               </p>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
 
                 {[
                   {
                     key: "registration",
                     title: "Registration Updates",
-                    description: "Receive updates about student registrations.",
+                    description:
+                      "Receive updates about student registrations.",
                   },
                   {
                     key: "payment",
                     title: "Payment Updates",
-                    description: "Receive notifications about parking payments.",
+                    description:
+                      "Receive notifications about parking payments.",
                   },
                   {
                     key: "permit",
                     title: "Permit Updates",
-                    description: "Receive notifications about permit status.",
+                    description:
+                      "Receive notifications about permit status.",
                   },
                   {
                     key: "sms",
                     title: "SMS Notifications",
-                    description: "Enable SMS notification preferences.",
+                    description:
+                      "Enable SMS notification preferences.",
                   },
                 ].map((item) => (
                   <div
                     key={item.key}
-                    className="flex items-center justify-between gap-4 border-b pb-4"
+                    className="flex flex-col gap-3 border-b border-gray-200 pb-4 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div>
-                      <h3 className="font-semibold text-gray-800">
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-gray-800 sm:text-base">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-gray-500">
+
+                      <p className="mt-1 text-xs leading-relaxed text-gray-500 sm:text-sm">
                         {item.description}
                       </p>
                     </div>
@@ -336,7 +351,7 @@ export default function Settings() {
                         });
                         setSaved(false);
                       }}
-                      className="w-5 h-5 accent-blue-700 cursor-pointer"
+                      className="h-5 w-5 shrink-0 cursor-pointer accent-blue-700"
                     />
                   </div>
                 ))}
@@ -345,24 +360,30 @@ export default function Settings() {
             </div>
           )}
 
-          {/* SAVE BUTTON */}
-          <div className="mt-8 pt-6 border-t flex flex-col sm:flex-row justify-end gap-3">
+          {/* SAVE BUTTONS */}
+          <div className="mt-7 flex flex-col gap-3 border-t border-gray-200 pt-5 sm:mt-8 sm:flex-row sm:justify-end sm:pt-6">
 
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-3 border border-gray-300 rounded-lg text-gray-600 hover:bg-gray-100"
+              className="w-full rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100 sm:w-auto"
             >
               Cancel
             </button>
 
             <button
               onClick={handleSave}
-              className="px-6 py-3 bg-blue-950 text-white rounded-lg hover:bg-blue-800 transition"
+              className="w-full rounded-lg bg-blue-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-800 sm:w-auto"
             >
               Save Changes
             </button>
 
           </div>
+
+          {saved && (
+            <p className="mt-4 text-right text-sm font-medium text-green-600">
+              Settings saved successfully!
+            </p>
+          )}
 
         </div>
       </div>
