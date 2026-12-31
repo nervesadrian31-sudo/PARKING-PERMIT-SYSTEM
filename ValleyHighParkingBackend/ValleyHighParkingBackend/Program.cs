@@ -44,10 +44,14 @@ builder.Services.AddScoped<ISmsService, LoggingSmsService>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactFrontend", policy =>
-        policy.WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
-                           ?? new[] { "http://localhost:5173" })
-              .AllowAnyHeader()
-              .AllowAnyMethod());
+    {
+        policy
+            .WithOrigins(
+                "https://parking-permit-system.vercel.app"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
 });
 
 var app = builder.Build();
