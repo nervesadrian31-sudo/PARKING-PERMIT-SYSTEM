@@ -11,7 +11,8 @@ public class PasswordResetCode
 
     public DateTime ExpiresAt { get; set; }
 
-    public bool IsUsed { get; set; } = false;
+    public bool IsUsed { get; set; }
 
+    // Relationship to User
     public User User { get; set; } = null!;
 }

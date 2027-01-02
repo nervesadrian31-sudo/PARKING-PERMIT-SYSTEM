@@ -13,7 +13,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Permit> Permits => Set<Permit>();
     public DbSet<SmsNotification> Notifications => Set<SmsNotification>();
     public DbSet<SchoolSetting> Settings => Set<SchoolSetting>();
-    public DbSet<PasswordResetCode> PasswordResetCodes => Set<PasswordResetCode>();
+    public DbSet<PasswordResetCode> PasswordResetCodes { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

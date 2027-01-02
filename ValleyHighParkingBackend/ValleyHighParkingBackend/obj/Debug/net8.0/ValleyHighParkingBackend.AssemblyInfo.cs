@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("20d00513-18e4-48c0-a7fd-7759c8242da2")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("ValleyHighParkingBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c1844ebd8e0c1a40824d6a537ac53ae50955d03e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8b24fc7b9f55cf509619eb0e0273c3c7c7d35e6")]
 [assembly: System.Reflection.AssemblyProductAttribute("ValleyHighParkingBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ValleyHighParkingBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

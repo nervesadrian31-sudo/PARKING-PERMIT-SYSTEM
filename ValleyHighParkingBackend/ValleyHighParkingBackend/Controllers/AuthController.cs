@@ -17,7 +17,8 @@ namespace ValleyHighParkingBackend.Controllers;
 public class AuthController(
     AppDbContext db,
     JwtService jwt,
-    IConfiguration configuration) : ControllerBase
+    IEmailService emailService,
+    ILogger<AuthController> logger) : ControllerBase
 {
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request)
@@ -107,123 +108,81 @@ public class AuthController(
 
     // FORGOT PASSWORD
     [HttpPost("forgot-password")]
-    public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request)
+public async Task<IActionResult> ForgotPassword(
+    ForgotPasswordRequest request)
+{
+    // 1. Validate email
+    if (string.IsNullOrWhiteSpace(request.Email))
+        return BadRequest(new { message = "Email is required." });
+
+    // 2. Find user
+    var email = request.Email.Trim().ToLowerInvariant();
+    var user = await db.Users.SingleOrDefaultAsync(x => x.Email == email);
+
+    if (user is null)
+        return Ok(new { message = "If an account exists, a reset code will be sent." });
+
+    // 3. Generate code
+    var code = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
+
+    var codeHash = Convert.ToHexString(
+        SHA256.HashData(Encoding.UTF8.GetBytes(code)));
+
+    // 4. Save reset code
+    var resetCode = new PasswordResetCode
     {
-        if (string.IsNullOrWhiteSpace(request.Email))
-        {
-            return BadRequest(new { message = "Email is required." });
-        }
+        UserId = user.Id,
+        CodeHash = codeHash,
+        ExpiresAt = DateTime.UtcNow.AddMinutes(10),
+        IsUsed = false
+    };
 
-        var email = request.Email.Trim().ToLowerInvariant();
+    db.PasswordResetCodes.Add(resetCode);
+    await db.SaveChangesAsync();
 
-        var user = await db.Users
-            .SingleOrDefaultAsync(x => x.Email == email);
+    // 5. SEND EMAIL - PASTE YOUR TRY-CATCH HERE
+    try
+    {
+        var body = $"""
+            <h2>Valley High Academy, Inc.</h2>
+            <p>Hello {System.Net.WebUtility.HtmlEncode(user.FullName)},</p>
+            <p>Your password reset code is:</p>
+            <h2>{code}</h2>
+            <p>This code expires in 10 minutes.</p>
+            """;
 
-        // Use the same response whether the account exists or not.
-        if (user is null)
-        {
-            return Ok(new
-            {
-                message = "If an account exists, a reset code will be sent."
-            });
-        }
+        await emailService.SendAsync(
+            user.Email,
+            "Valley High Academy - Password Reset Code",
+            body
+        );
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine(ex.ToString());
 
-        // Invalidate previous unused codes.
-        var previousCodes = await db.PasswordResetCodes
-            .Where(x => x.UserId == user.Id && !x.IsUsed)
-            .ToListAsync();
+        logger.LogError(ex, "Failed to send password reset email.");
 
-        foreach (var previous in previousCodes)
-        {
-            previous.IsUsed = true;
-        }
-
-        // Generate a secure six-digit code.
-        var code = RandomNumberGenerator
-            .GetInt32(100000, 1000000)
-            .ToString();
-
-        var codeHash = Convert.ToHexString(
-            SHA256.HashData(Encoding.UTF8.GetBytes(code)));
-
-        var resetCode = new PasswordResetCode
-        {
-            UserId = user.Id,
-            CodeHash = codeHash,
-            ExpiresAt = DateTime.UtcNow.AddMinutes(10),
-            IsUsed = false
-        };
-
-        db.PasswordResetCodes.Add(resetCode);
+        resetCode.IsUsed = true;
         await db.SaveChangesAsync();
 
-        try
+        return StatusCode(500, new
         {
-            var emailSettings = configuration.GetSection("EmailSettings");
-
-            var host = emailSettings["Host"];
-            var portText = emailSettings["Port"];
-            var senderEmail = emailSettings["SenderEmail"];
-            var senderPassword = emailSettings["SenderPassword"];
-            var senderName = emailSettings["SenderName"] ?? "Valley High Academy";
-
-            if (string.IsNullOrWhiteSpace(host) ||
-                !int.TryParse(portText, out var port) ||
-                string.IsNullOrWhiteSpace(senderEmail) ||
-                string.IsNullOrWhiteSpace(senderPassword))
-            {
-                throw new InvalidOperationException(
-                    "Email settings are not configured.");
-            }
-
-            using var message = new MailMessage();
-
-            message.From = new MailAddress(senderEmail, senderName);
-            message.To.Add(user.Email);
-            message.Subject = "Valley High Academy - Password Reset Code";
-            message.Body = $"""
-                Hello {user.FullName},
-
-                We received a request to reset your account password.
-
-                Your verification code is: {code}
-
-                This code expires in 10 minutes and can only be used once.
-
-                If you did not request this, you can ignore this email.
-
-                Valley High Academy, Inc.
-                """;
-
-            using var smtp = new SmtpClient(host, port);
-
-            smtp.EnableSsl = true;
-            smtp.Credentials = new NetworkCredential(
-                senderEmail,
-                senderPassword);
-
-            await smtp.SendMailAsync(message);
-        }
-        catch
-        {
-            resetCode.IsUsed = true;
-            await db.SaveChangesAsync();
-
-            return StatusCode(500, new
-            {
-                message = "Unable to send the reset email. Please try again later."
-            });
-        }
-
-        return Ok(new
-        {
-            message = "If an account exists, a reset code will be sent."
+            message = "Unable to send the reset email. Please try again later."
         });
     }
 
+    // 6. Return success
+    return Ok(new
+    {
+        message = "If an account exists, a reset code will be sent."
+    });
+}
+
     // RESET PASSWORD
     [HttpPost("reset-password")]
-    public async Task<IActionResult> ResetPassword(ResetPasswordRequest request)
+    public async Task<IActionResult> ResetPassword(
+        ResetPasswordRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Email) ||
             string.IsNullOrWhiteSpace(request.Code) ||
@@ -277,11 +236,9 @@ public class AuthController(
             });
         }
 
-        // Update password using the same BCrypt method as registration.
         user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(
             request.NewPassword);
 
-        // Make the code unusable after a successful reset.
         resetCode.IsUsed = true;
 
         await db.SaveChangesAsync();
