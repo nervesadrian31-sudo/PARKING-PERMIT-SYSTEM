@@ -11,6 +11,7 @@ import StudentRecords from "../admincontents/StudentRecord";
 import Reports from "../admincontents/Reports";
 import Settings from "../admincontents/Settings";
 
+
 export default function AdminDashboard() {
   const [activePage, setActivePage] = useState("dashboard");
 
