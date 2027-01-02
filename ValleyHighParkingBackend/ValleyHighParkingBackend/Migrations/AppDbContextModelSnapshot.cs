@@ -82,6 +82,34 @@ namespace ValleyHighParkingBackend.Migrations
                     b.ToTable("Registrations");
                 });
 
+            modelBuilder.Entity("ValleyHighParkingBackend.Models.PasswordResetCode", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CodeHash")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PasswordResetCodes");
+                });
+
             modelBuilder.Entity("ValleyHighParkingBackend.Models.Payment", b =>
                 {
                     b.Property<int>("Id")
@@ -314,6 +342,17 @@ namespace ValleyHighParkingBackend.Migrations
                         .IsRequired();
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("ValleyHighParkingBackend.Models.PasswordResetCode", b =>
+                {
+                    b.HasOne("ValleyHighParkingBackend.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ValleyHighParkingBackend.Models.Payment", b =>

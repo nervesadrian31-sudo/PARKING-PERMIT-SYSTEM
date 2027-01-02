@@ -1,5 +1,6 @@
-
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 interface SettingsForm {
   schoolName: string;
@@ -14,6 +15,8 @@ interface SettingsForm {
 }
 
 export default function Settings() {
+  const navigate = useNavigate();
+
   const [activeTab, setActiveTab] = useState("general");
   const [saved, setSaved] = useState(false);
 
@@ -76,6 +79,45 @@ export default function Settings() {
 
       {/* Header */}
       <div className="mb-5 sm:mb-8">
+
+        {/* Animated Back to Admin Dashboard */}
+        <motion.button
+          type="button"
+          onClick={() => navigate("/admindashboard")}
+          initial="initial"
+          whileHover="hover"
+          whileTap={{ scale: 0.97 }}
+          className="group mb-4 inline-flex items-center gap-3 overflow-hidden rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition-colors hover:border-blue-700 hover:bg-blue-50 hover:text-blue-800"
+        >
+          {/* Motorcycle moves right to left */}
+          <motion.span
+            variants={{
+              initial: { x: 8 },
+              hover: { x: -8 },
+            }}
+            transition={{
+              duration: 0.35,
+              ease: "easeInOut",
+            }}
+            className="text-xl"
+          >
+            🏍️
+          </motion.span>
+
+          <span>Back to Dashboard</span>
+
+          {/* Animated back arrow */}
+          <motion.span
+            variants={{
+              initial: { x: 0, opacity: 0.5 },
+              hover: { x: -4, opacity: 1 },
+            }}
+            transition={{ duration: 0.25 }}
+          >
+            ←
+          </motion.span>
+        </motion.button>
+
         <h1 className="text-2xl font-bold text-blue-950 sm:text-3xl">
           Settings
         </h1>
@@ -95,6 +137,7 @@ export default function Settings() {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => {
                   setActiveTab(tab.id);
                   setSaved(false);
@@ -364,6 +407,7 @@ export default function Settings() {
           <div className="mt-7 flex flex-col gap-3 border-t border-gray-200 pt-5 sm:mt-8 sm:flex-row sm:justify-end sm:pt-6">
 
             <button
+              type="button"
               onClick={() => window.location.reload()}
               className="w-full rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-100 sm:w-auto"
             >
@@ -371,6 +415,7 @@ export default function Settings() {
             </button>
 
             <button
+              type="button"
               onClick={handleSave}
               className="w-full rounded-lg bg-blue-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-800 sm:w-auto"
             >

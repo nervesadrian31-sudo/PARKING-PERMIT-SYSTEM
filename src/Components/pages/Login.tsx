@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -380,6 +379,22 @@ export default function Login() {
                   </button>
                 </div>
               </motion.div>
+
+              {/* Forgot Password */}
+              <div className="flex justify-end -mt-2">
+                <motion.span
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-block"
+                >
+                  <Link
+                    to="/forgotpassword"
+                    className="text-sm font-semibold text-blue-800 transition hover:text-blue-600 hover:underline"
+                  >
+                    Forgot Password?
+                  </Link>
+                </motion.span>
+              </div>
 
               {/* Login Button */}
               <motion.button

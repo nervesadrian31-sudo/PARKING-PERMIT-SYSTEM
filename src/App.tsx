@@ -6,7 +6,9 @@ import ProtectedRoute from "./auth/ProtectedRoute";
 import Login from "./Components/pages/Login";
 import CreateAccount from "./Components/pages/CreateAccount";
 import AdminDashboard from "./Components/pages/AdminDashboard";
+import AdminSettings from "./Components/admincontents/Settings"
 import StudentDashboard from "./Components/pages/StudentDashboard";
+import ForgotPassword from "./Components/pages/ForgotPassword";
 
 function App() {
   const location = useLocation();
@@ -101,6 +103,10 @@ function App() {
             <Route path="/login" element={<Login />} />
 
             <Route path="/createacc" element={<CreateAccount />} />
+             
+             <Route path="/settings" element={<AdminSettings />} />
+
+             <Route path="/forgotpassword" element={<ForgotPassword />} />
 
             <Route element={<ProtectedRoute allowedRole="Admin" />}>
               <Route
